@@ -64,10 +64,7 @@ interface VehicleMarkerEntry {
 
 const POLL_CROSSFADE_MS = 350;
 
-const TILE_URLS = {
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-};
+const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 function escapeHtml(text: string): string {
   return text
@@ -197,10 +194,9 @@ export function TransitMap({
       preferCanvas: true,
     });
 
-    const tileLayer = L.tileLayer(TILE_URLS[theme], {
+    const tileLayer = L.tileLayer(OSM_TILE_URL, {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
 
@@ -245,12 +241,7 @@ export function TransitMap({
     };
   }, []);
 
-  // Switch tile theme cleanly
-  useEffect(() => {
-    if (tileLayerRef.current) {
-      tileLayerRef.current.setUrl(TILE_URLS[theme]);
-    }
-  }, [theme]);
+  // Tile theme styling is handled via CSS class on the map container so tiles never reload on toggle
 
   // Pan/fly map when panTarget updates
   useEffect(() => {
@@ -502,7 +493,10 @@ export function TransitMap({
 
   return (
     <div className="relative flex-1 h-full w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
-      <div ref={containerRef} className="w-full h-full" />
+      <div
+        ref={containerRef}
+        className={`w-full h-full ${theme === 'dark' ? 'vbb-map-dark' : ''}`}
+      />
 
       {/* Zoom Hint Banner */}
       {zoomTooLow && (
