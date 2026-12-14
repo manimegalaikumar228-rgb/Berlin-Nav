@@ -1,0 +1,6 @@
+{
+  "name": "VBB Live Transit Radar",
+  "description": "Real-time Berlin and Brandenburg public transit radar with Leaflet, live VBB departure boards, and 60fps vehicle interpolation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
